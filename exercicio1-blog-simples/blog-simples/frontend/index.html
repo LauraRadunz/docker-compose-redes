@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Simples</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Blog Simples</h1>
+    <p>Escreva um post ou comente nos posts de outras pessoas.</p>
+  </header>
+
+  <main>
+    <!-- Tela de listagem de posts + formulário de novo post -->
+    <section id="view-list">
+      <h2>Novo post</h2>
+      <form id="form-new-post">
+        <input type="text" id="new-post-author" placeholder="Seu nome" required />
+        <input type="text" id="new-post-title" placeholder="Título" required />
+        <textarea id="new-post-content" placeholder="Escreva algo..." required></textarea>
+        <button type="submit">Publicar</button>
+      </form>
+
+      <h2>Posts</h2>
+      <div id="posts-list"></div>
+    </section>
+
+    <!-- Tela de detalhe de um post + comentários -->
+    <section id="view-post" class="hidden">
+      <button id="btn-back">&larr; Voltar</button>
+      <article id="post-detail"></article>
+
+      <h3>Comentários</h3>
+      <div id="comments-list"></div>
+
+      <form id="form-new-comment">
+        <input type="text" id="new-comment-author" placeholder="Seu nome" required />
+        <textarea id="new-comment-content" placeholder="Escreva um comentário..." required></textarea>
+        <button type="submit">Comentar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
