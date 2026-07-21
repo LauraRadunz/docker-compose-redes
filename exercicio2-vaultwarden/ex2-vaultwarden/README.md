@@ -38,27 +38,11 @@ seguido de `docker compose up` mantém a conta e a senha salva.
 
 ## Variáveis de ambiente
 
-Configuradas via arquivo `.env` (não incluído por conter dados sensíveis — use o
-`.env.example` como base):
+Configuradas via arquivo `.env` :
 
 | Variável | Descrição |
 |---|---|
 | `HOST_PORT` | Porta no host usada para acessar o Vaultwarden |
 | `ADMIN_TOKEN` | Token de acesso ao painel `/admin` (gerar um valor seguro, ex.: `openssl rand -base64 48`) |
 
-## Como executar
 
-1. Copie o arquivo de exemplo e preencha os valores:
-   ```bash
-   cp .env.example .env
-   ```
-2. Suba o ambiente a partir da raiz do projeto:
-   ```bash
-   docker compose up
-   ```
-3. Acesse `http://localhost:8080` e clique em "Create Account" para criar sua conta.
-4. Faça login, salve uma senha de teste (item do tipo "Login").
-5. Rode `docker compose down` seguido de `docker compose up` e confirme que a conta e
-   a senha salva continuam disponíveis.
-6. (Opcional) Acesse `http://localhost:8080/admin` usando o `ADMIN_TOKEN` configurado
-   para ver o painel administrativo.
