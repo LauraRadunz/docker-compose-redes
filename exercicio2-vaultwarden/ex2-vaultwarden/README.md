@@ -12,6 +12,17 @@ Foi escolhida por ser simples de configurar e demonstrar: é um único serviço,
 banco de dados SQLite embutido na própria imagem (não é necessário orquestrar um
 banco de dados externo).
 
+### Sobre a versão da imagem
+
+O `compose.yaml` fixa a imagem em `vaultwarden/server:1.32.5` em vez de usar `latest`.
+Isso é proposital: a partir de versões mais recentes do web vault (lançadas a partir
+de novembro/dezembro de 2025), o próprio time do Bitwarden passou a bloquear qualquer
+acesso via HTTP — inclusive em `localhost` —, exigindo HTTPS mesmo para uso local
+(erro "Insecure URL not allowed. All URLs must use HTTPS"). Como configurar HTTPS
+foge do escopo deste exercício (que é sobre containerização, não sobre certificados),
+optamos por fixar uma versão anterior a essa mudança, que ainda permite o uso normal
+via `http://localhost`.
+
 ## Serviço
 
 - **vaultwarden**: aplicação principal (imagem oficial `vaultwarden/server:latest`).
