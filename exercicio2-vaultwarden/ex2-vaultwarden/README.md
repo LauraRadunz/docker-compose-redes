@@ -25,8 +25,9 @@ via `http://localhost`.
 
 ## Serviço
 
-- **vaultwarden**: aplicação principal (imagem oficial `vaultwarden/server:latest`).
-  Exposta ao host na porta definida em `HOST_PORT`.
+- **vaultwarden**: aplicação principal (imagem oficial `vaultwarden/server:1.32.5`,
+  ver observação sobre a versão fixada abaixo). Exposta ao host na porta definida em
+  `HOST_PORT`.
 
 ## Persistência de dados
 

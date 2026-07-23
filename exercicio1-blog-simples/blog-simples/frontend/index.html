@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog Simples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -30,7 +33,22 @@
     <!-- Tela de detalhe de um post + comentários -->
     <section id="view-post" class="hidden">
       <button id="btn-back">&larr; Voltar</button>
+
       <article id="post-detail"></article>
+      <div class="post-actions">
+        <button id="btn-edit-post" class="btn-secondary">Editar post</button>
+        <button id="btn-delete-post" class="btn-danger">Excluir post</button>
+      </div>
+
+      <!-- Formulário de edição do post (oculto até clicar em "Editar post") -->
+      <form id="form-edit-post" class="hidden">
+        <input type="text" id="edit-post-title" placeholder="Título" required />
+        <textarea id="edit-post-content" placeholder="Conteúdo" required></textarea>
+        <div class="form-actions">
+          <button type="submit">Salvar alterações</button>
+          <button type="button" id="btn-cancel-edit" class="btn-secondary">Cancelar</button>
+        </div>
+      </form>
 
       <h3>Comentários</h3>
       <div id="comments-list"></div>

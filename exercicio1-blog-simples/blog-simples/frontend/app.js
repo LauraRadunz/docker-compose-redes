@@ -6,6 +6,10 @@ const postsList = document.getElementById('posts-list');
 const postDetail = document.getElementById('post-detail');
 const commentsList = document.getElementById('comments-list');
 
+const formEditPost = document.getElementById('form-edit-post');
+const editPostTitle = document.getElementById('edit-post-title');
+const editPostContent = document.getElementById('edit-post-content');
+
 let currentPostId = null;
 
 // ---------- Navegação entre telas ----------
@@ -21,6 +25,8 @@ function showPost(id) {
   currentPostId = id;
   viewList.classList.add('hidden');
   viewPost.classList.remove('hidden');
+  formEditPost.classList.add('hidden');
+  postDetail.classList.remove('hidden');
   loadPostDetail(id);
 }
 
@@ -42,11 +48,22 @@ async function loadPosts() {
     const div = document.createElement('div');
     div.className = 'post-card';
     div.innerHTML = `
-      <h3>${escapeHtml(post.title)}</h3>
-      <div class="post-meta">por ${escapeHtml(post.author_name)} · ${formatDate(post.created_at)} · ${post.comment_count} comentário(s)</div>
-      <p>${escapeHtml(truncate(post.content, 120))}</p>
+      <div class="post-card-main">
+        <h3>${escapeHtml(post.title)}</h3>
+        <div class="post-meta">por ${escapeHtml(post.author_name)} · ${formatDate(post.created_at)} · ${post.comment_count} comentário(s)</div>
+        <p>${escapeHtml(truncate(post.content, 120))}</p>
+      </div>
+      <div class="post-card-actions">
+        <button class="btn-icon btn-delete-card" title="Excluir post" data-id="${post.id}">Excluir</button>
+      </div>
     `;
-    div.addEventListener('click', () => showPost(post.id));
+    div.querySelector('.post-card-main').addEventListener('click', () => showPost(post.id));
+    div.querySelector('.btn-delete-card').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (!confirm('Tem certeza que deseja excluir este post?')) return;
+      await fetch(`${API}/posts/${post.id}`, { method: 'DELETE' });
+      loadPosts();
+    });
     postsList.appendChild(div);
   });
 }
@@ -63,6 +80,10 @@ async function loadPostDetail(id) {
     <p>${escapeHtml(post.content)}</p>
   `;
 
+  // Guarda os dados atuais no formulário de edição, para uso ao clicar em "Editar post"
+  editPostTitle.value = post.title;
+  editPostContent.value = post.content;
+
   commentsList.innerHTML = '';
   if (post.comments.length === 0) {
     commentsList.innerHTML = '<p>Nenhum comentário ainda.</p>';
@@ -71,9 +92,17 @@ async function loadPostDetail(id) {
       const div = document.createElement('div');
       div.className = 'comment-card';
       div.innerHTML = `
-        <div class="comment-author">${escapeHtml(c.author_name)}</div>
+        <div class="comment-header">
+          <div class="comment-author">${escapeHtml(c.author_name)}</div>
+          <button class="btn-icon btn-delete-comment" title="Excluir comentário" data-id="${c.id}">Excluir</button>
+        </div>
         <div>${escapeHtml(c.content)}</div>
       `;
+      div.querySelector('.btn-delete-comment').addEventListener('click', async () => {
+        if (!confirm('Excluir este comentário?')) return;
+        await fetch(`${API}/comments/${c.id}`, { method: 'DELETE' });
+        loadPostDetail(currentPostId);
+      });
       commentsList.appendChild(div);
     });
   }
@@ -95,6 +124,42 @@ document.getElementById('form-new-post').addEventListener('submit', async (e) =>
 
   e.target.reset();
   loadPosts();
+});
+
+// ---------- Editar post existente ----------
+
+document.getElementById('btn-edit-post').addEventListener('click', () => {
+  postDetail.classList.add('hidden');
+  formEditPost.classList.remove('hidden');
+});
+
+document.getElementById('btn-cancel-edit').addEventListener('click', () => {
+  formEditPost.classList.add('hidden');
+  postDetail.classList.remove('hidden');
+});
+
+formEditPost.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const title = editPostTitle.value.trim();
+  const content = editPostContent.value.trim();
+
+  await fetch(`${API}/posts/${currentPostId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, content }),
+  });
+
+  formEditPost.classList.add('hidden');
+  postDetail.classList.remove('hidden');
+  loadPostDetail(currentPostId);
+});
+
+// ---------- Excluir post (a partir da tela de detalhe) ----------
+
+document.getElementById('btn-delete-post').addEventListener('click', async () => {
+  if (!confirm('Tem certeza que deseja excluir este post? Os comentários também serão removidos.')) return;
+  await fetch(`${API}/posts/${currentPostId}`, { method: 'DELETE' });
+  showList();
 });
 
 // ---------- Criar novo comentário ----------

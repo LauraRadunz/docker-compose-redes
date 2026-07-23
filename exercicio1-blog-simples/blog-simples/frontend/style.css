@@ -1,112 +1,303 @@
+/* Paleta (colorhunt.co/palette/ffeeccffddccffccccfebbcc, sem o amarelo/creme) */
+:root {
+  --peach: #FFDDCC;
+  --pink-light: #FFCCCC;
+  --pink: #FEBBCC;
+  --pink-dark: #e8899f;
+  --pink-darker: #d97891;
+  --text: #5c3a45;
+  --text-muted: #a17884;
+  --white: #fffbf9;
+  --border: #f6d6dc;
+  --shadow: 0 4px 16px rgba(197, 120, 140, 0.14);
+  --shadow-hover: 0 8px 24px rgba(197, 120, 140, 0.22);
+}
+
 * { box-sizing: border-box; }
 
 body {
-  font-family: system-ui, sans-serif;
-  max-width: 700px;
+  font-family: 'Quicksand', system-ui, sans-serif;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 24px 16px 60px;
-  background: #f7f7f8;
-  color: #222;
+  padding: 0 16px 60px;
+  background:
+    radial-gradient(circle at 15% 0%, #fff2e8 0%, transparent 45%),
+    linear-gradient(180deg, var(--peach) 0%, #ffe4d9 100%);
+  min-height: 100vh;
+  color: var(--text);
 }
 
+/* ---------- Cabeçalho ---------- */
+
 header {
-  margin-bottom: 24px;
+  text-align: center;
+  padding: 40px 20px 32px;
+  margin-bottom: 28px;
 }
 
 header h1 {
-  margin-bottom: 4px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 2.4rem;
+  margin: 0 0 6px;
+  color: var(--text);
+  letter-spacing: -0.01em;
 }
+
+header h1::before {
+  content: "🌸 ";
+}
+
+header p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------- Formulários ---------- */
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  background: #fff;
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  margin-bottom: 24px;
+  gap: 10px;
+  background: var(--white);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
 }
 
 input, textarea {
-  padding: 8px 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 14.5px;
+  background: #fffdfc;
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #c7a3ab;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--pink-dark);
+  box-shadow: 0 0 0 3px rgba(254, 187, 204, 0.35);
 }
 
 textarea {
-  min-height: 80px;
+  min-height: 90px;
   resize: vertical;
+  line-height: 1.5;
 }
+
+/* ---------- Botões ---------- */
 
 button {
   align-self: flex-start;
-  padding: 8px 16px;
-  background: #2563eb;
-  color: #fff;
+  padding: 10px 22px;
+  background: var(--pink);
+  color: #7a3346;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 14px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(254, 187, 204, 0.5);
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 button:hover {
-  background: #1d4ed8;
+  background: var(--pink-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(232, 137, 159, 0.5);
 }
 
+button:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--pink-light);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: var(--border);
+  box-shadow: none;
+}
+
+.btn-danger {
+  background: var(--pink-darker);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #c56884;
+}
+
+.btn-icon {
+  align-self: auto;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  box-shadow: none;
+}
+
+.btn-icon:hover {
+  background: var(--pink-light);
+  color: var(--text);
+  border-color: var(--pink);
+  box-shadow: none;
+  transform: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.post-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+/* ---------- Lista de posts ---------- */
+
 .post-card {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 14px 16px;
-  margin-bottom: 12px;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
 
 .post-card:hover {
-  border-color: #2563eb;
+  border-color: var(--pink);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.post-card-main {
+  flex: 1;
+  cursor: pointer;
 }
 
 .post-card h3 {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.post-card p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 14.5px;
 }
 
 .post-meta {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .hidden {
   display: none;
 }
 
+/* ---------- Detalhe do post ---------- */
+
 #btn-back {
   background: none;
-  color: #2563eb;
-  padding: 0;
-  margin-bottom: 16px;
+  color: var(--text-muted);
+  padding: 6px 0;
+  margin-bottom: 18px;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#btn-back:hover {
+  background: none;
+  color: var(--pink-darker);
+  transform: translateX(-3px);
+  box-shadow: none;
 }
 
 #post-detail {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
 }
 
+#post-detail h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+#post-detail p {
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+/* ---------- Comentários ---------- */
+
 .comment-card {
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(197, 120, 140, 0.08);
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 
 .comment-author {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
+  color: var(--pink-darker);
 }

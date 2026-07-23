@@ -6,8 +6,11 @@ Aplicação de blog onde qualquer pessoa pode publicar posts e comentar nos post
 outras pessoas, identificando-se apenas pelo nome que escolher na hora (sem
 cadastro/login). Composta por três serviços containerizados:
 
-- **frontend**: interface web em HTML/CSS/JS puro, servida por Nginx.
-- **backend**: API REST em Node.js/Express, com CRUD de posts e comentários.
+- **frontend**: interface web em HTML/CSS/JS puro, servida por Nginx. Permite criar,
+  visualizar, editar e excluir posts, além de comentar e excluir comentários (CRUD
+  completo pela interface).
+- **backend**: API REST em Node.js/Express, com CRUD completo de posts (criar, ler,
+  atualizar, remover) e comentários (criar, remover).
 - **db**: PostgreSQL, com os dados persistidos em volume nomeado.
 
 ## Arquitetura e redes
@@ -62,23 +65,4 @@ A partir da raiz do projeto:
 docker compose up
 ```
 
-Depois acesse `http://localhost:8081` (ou a porta definida em `FRONTEND_PORT`).
-
-Nenhum passo manual adicional é necessário — o schema do banco é criado
-automaticamente na primeira subida via `db/init.sql`.
-
-## Testando a persistência
-
-1. Crie um post e adicione um comentário.
-2. Rode `docker compose down` seguido de `docker compose up`.
-3. Confirme que o post e o comentário continuam lá.
-
-## Validando o isolamento de rede
-
-Com o ambiente no ar, tente:
-
-```bash
-docker compose exec frontend ping db
-```
-
-A operação deve falhar, pois `frontend` e `db` não compartilham nenhuma rede.
+Depois acesse `http://localhost:8081`.
