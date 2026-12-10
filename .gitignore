@@ -1,0 +1,6 @@
+# Variáveis de ambiente: cada um cria o seu a partir do .env.example
+.env
+
+node_modules/
+.vscode/
+.DS_Store

@@ -39,7 +39,7 @@ seguido de `docker compose up` mantém a conta e a senha salva.
 
 ## Variáveis de ambiente
 
-Configuradas via arquivo `.env` :
+Configuradas via arquivo `.env`, criado a partir do `.env.example`:
 
 | Variável | Descrição |
 |---|---|
@@ -47,3 +47,15 @@ Configuradas via arquivo `.env` :
 | `ADMIN_TOKEN` | Token de acesso ao painel `/admin` (gerar um valor seguro, ex.: `openssl rand -base64 48`) |
 
 
+
+## Como executar
+
+A partir da pasta do exercício:
+
+```bash
+cp .env.example .env   # no Windows: copy .env.example .env
+# edite o .env e troque o ADMIN_TOKEN
+docker compose up
+```
+
+Depois acesse `http://localhost:8080` (ou a porta definida em `HOST_PORT`). O painel de administração fica em `/admin`.

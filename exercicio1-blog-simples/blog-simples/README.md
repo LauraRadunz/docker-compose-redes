@@ -48,7 +48,7 @@ salvo.
 
 ## Variáveis de ambiente
 
-Definidas no arquivo `.env` (na raiz do projeto):
+Definidas no arquivo `.env` (na raiz do projeto), criado a partir do `.env.example`:
 
 | Variável | Descrição |
 |---|---|
@@ -62,7 +62,8 @@ Definidas no arquivo `.env` (na raiz do projeto):
 A partir da raiz do projeto:
 
 ```bash
+cp .env.example .env   # no Windows: copy .env.example .env
 docker compose up
 ```
 
-Depois acesse `http://localhost:8081`.
+Depois acesse `http://localhost:8081`.
